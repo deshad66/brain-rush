@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Rush</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#25105c,#6536c9);
+  color: white;
+  text-align: center;
+}
+.container { padding: 30px 18px; }
+.brain { font-size: 85px; }
+h1 { font-size: 42px; margin: 5px; }
+p { color: #e6dcff; }
+button {
+  background: #ffcf40;
+  color: #24104f;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+}
+.card {
+  background: white;
+  color: #25105c;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+#question { font-size: 25px; font-weight: bold; }
+.answer {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #eee5ff;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brain">🧠</div>
+  <h1>BRAIN RUSH</h1>
+  <p>Think fast. Play smart. Beat your friends!</p>
+
+  <div id="home" class="card">
+    <h2>Ready to challenge your brain?</h2>
+    <input id="player" placeholder="Enter your name" style="padding:12px;border-radius:10px;width:80%">
+    <br>
+    <button onclick="startGame()">PLAY NOW 🚀</button>
+  </div>
+
+  <div id="game" class="card hidden">
+    <p id="score">Score: 0</p>
+    <p id="timer">Time: 30</p>
+    <div id="question"></div>
+    <div id="answers"></div>
+  </div>
+
+  <div id="result" class="card hidden">
+    <h2>Game Over! 🎉</h2>
+    <h3 id="finalScore"></h3>
+    <button onclick="startGame()">PLAY AGAIN</button>
+    <button onclick="location.reload()">HOME</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+ {q:"What is 5 + 7?",a:["10","12","14"],c:"12"},
+ {q:"Which animal says meow?",a:["Dog","Cat","Cow"],c:"Cat"},
+ {q:"What is the opposite of hot?",a:["Cold","Warm","Dry"],c:"Cold"},
+ {q:"How many days are in a week?",a:["5","6","7"],c:"7"},
+ {q:"Which planet do we live on?",a:["Mars","Earth","Jupiter"],c:"Earth"},
+ {q:"What is 9 x 3?",a:["27","21","18"],c:"27"},
+ {q:"Which is a fruit?",a:["Carrot","Apple","Potato"],c:"Apple"},
+ {q:"How many legs does a spider have?",a:["6","8","10"],c:"8"},
+ {q:"What color do red and blue make?",a:["Green","Purple","Orange"],c:"Purple"},
+ {q:"What is 20 - 8?",a:["10","12","14"],c:"12"}
+];
+let score=0,index=0,time=30,clock;
+
+function startGame(){
+ score=0; index=0; time=30;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ showQuestion();
+ clearInterval(clock);
+ clock=setInterval(()=>{
+  time--;
+  document.getElementById("timer").textContent="Time: "+time;
+  if(time<=0) endGame();
+ },1000);
+}
+function showQuestion(){
+ if(index>=questions.length){endGame();return;}
+ let q=questions[index];
+ document.getElementById("score").textContent="Score: "+score;
+ document.getElementById("question").textContent=q.q;
+ let box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach(answer=>{
+  let b=document.createElement("button");
+  b.textContent=answer;
+  b.className="answer";
+  b.onclick=()=>checkAnswer(answer);
+  box.appendChild(b);
+ });
+}
+function checkAnswer(answer){
+ if(answer===questions[index].c) score++;
+ index++;
+ showQuestion();
+}
+function endGame(){
+ clearInterval(clock);
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("finalScore").textContent="Your score: "+score+" / 10";
+}
+</script>
+</body>
+</html>
