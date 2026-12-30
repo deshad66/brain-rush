@@ -1,132 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Rush</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17105a"><title>Brain Rush — Play. Challenge. Have Fun!</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#25105c,#6536c9);
-  color: white;
-  text-align: center;
-}
-.container { padding: 30px 18px; }
-.brain { font-size: 85px; }
-h1 { font-size: 42px; margin: 5px; }
-p { color: #e6dcff; }
-button {
-  background: #ffcf40;
-  color: #24104f;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 15px;
-  font-size: 18px;
-  font-weight: bold;
-  margin: 10px;
-  cursor: pointer;
-}
-.card {
-  background: white;
-  color: #25105c;
-  border-radius: 20px;
-  padding: 22px;
-  margin: 20px auto;
-  max-width: 400px;
-}
-#question { font-size: 25px; font-weight: bold; }
-.answer {
-  display: block;
-  width: 100%;
-  margin: 10px 0;
-  background: #eee5ff;
-}
-.hidden { display: none; }
-</style>
-</head>
-<body>
-<div class="container">
-  <div class="brain">🧠</div>
-  <h1>BRAIN RUSH</h1>
-  <p>Think fast. Play smart. Beat your friends!</p>
-
-  <div id="home" class="card">
-    <h2>Ready to challenge your brain?</h2>
-    <input id="player" placeholder="Enter your name" style="padding:12px;border-radius:10px;width:80%">
-    <br>
-    <button onclick="startGame()">PLAY NOW 🚀</button>
-  </div>
-
-  <div id="game" class="card hidden">
-    <p id="score">Score: 0</p>
-    <p id="timer">Time: 30</p>
-    <div id="question"></div>
-    <div id="answers"></div>
-  </div>
-
-  <div id="result" class="card hidden">
-    <h2>Game Over! 🎉</h2>
-    <h3 id="finalScore"></h3>
-    <button onclick="startGame()">PLAY AGAIN</button>
-    <button onclick="location.reload()">HOME</button>
-  </div>
-</div>
-
+:root{--navy:#100b46;--purple:#7728d9;--pink:#fa42b4;--blue:#168cff;--gold:#ffcf32;--ink:#21134c}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:white;background:radial-gradient(ellipse at 50% 0,#3431a8 0,#17105a 48%,#09072d 100%);min-height:100vh}button{font:inherit;cursor:pointer}.app{max-width:980px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:1000;font-size:clamp(2rem,7vw,3.5rem);line-height:.95;letter-spacing:-2px;color:#ffdb38;text-shadow:3px 4px 0 #a64c00,0 0 22px #ff9d27}.brand span{display:block;color:#ff70df;text-shadow:3px 4px 0 #6925a9}.profile{border:1px solid #a8a5ff;background:#211b70;border-radius:18px;padding:9px 13px;text-align:center;font-weight:750}.tagline{text-align:center;margin:18px 0 20px;color:#e8e4ff;font-weight:700}.mascot{font-size:clamp(3.2rem,10vw,6rem);text-align:center;filter:drop-shadow(0 8px 8px #08052d);margin:2px 0 12px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mode{border:3px solid #8bd7ff;border-radius:24px;padding:20px 14px;text-align:center;background:linear-gradient(145deg,#0879e8,#1645b9);box-shadow:0 8px 0 #071d72}.mode.multi{border-color:#ff9be6;background:linear-gradient(145deg,#c62adf,#7022c5);box-shadow:0 8px 0 #3b126d}.mode .emoji{font-size:2.7rem}.mode h2{margin:4px 0;font-size:1.45rem}.mode p{margin:3px 0 14px;color:#f5eaff}.primary{border:0;border-radius:999px;background:linear-gradient(#ffe75b,#ffb800);color:#4c1b00;font-weight:950;padding:12px 22px;box-shadow:0 4px 0 #a95b00;min-width:150px}.section-title{margin:28px 0 14px;text-align:center;font-size:1.35rem;font-weight:950}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cat{border:2px solid #fff8;border-radius:19px;padding:13px 6px 12px;text-align:center;color:white;min-height:140px;box-shadow:0 5px 0 #08052d}.cat .emoji{font-size:2.4rem}.cat strong{display:block;font-size:.95rem}.cat small{display:block;font-size:.72rem;line-height:1.25;margin:4px 0 10px}.cat button{border:0;border-radius:999px;background:#a5ff42;color:#173600;font-weight:900;padding:7px 16px}.puzzle{background:linear-gradient(150deg,#7bdc24,#159b5c)}.shoot{background:linear-gradient(150deg,#ffb21d,#ed5b13)}.board{background:linear-gradient(150deg,#a43cf4,#5c20bb)}.mini{background:linear-gradient(150deg,#13d5c0,#087ca8)}.party{background:linear-gradient(150deg,#ff4da9,#bd2184)}.extras{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}.extras button{border:1px solid #817bff;border-radius:15px;background:#201a70;color:white;padding:11px 14px;font-weight:750}.screen{display:none;margin-top:18px;background:#211969;border:1px solid #8d83ff;border-radius:24px;padding:20px}.screen.active{display:block}.back{background:transparent;border:1px solid #aaa1ff;color:white;border-radius:12px;padding:8px 13px}.screen h2{margin:14px 0 5px}.screen p{color:#e0dcff}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:16px}.choice{border:1px solid #aaa1ff;border-radius:15px;padding:15px;background:#34268c;color:white;font-weight:800}.choice span{display:block;font-size:1.8rem;margin-bottom:5px}.gamebox{text-align:center}.boardgrid{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));justify-content:center;gap:8px;margin:18px auto}.cell{height:78px;border:0;border-radius:14px;background:#f2edff;color:#46218b;font-size:2rem;font-weight:950}.status{font-weight:850;min-height:26px}.secondary{border:1px solid #b7aaff;border-radius:999px;background:#34268c;color:white;padding:10px 16px;font-weight:800;margin:5px}.note{font-size:.85rem;color:#c9c4ff;text-align:center;margin-top:24px}@media(max-width:650px){.categories{grid-template-columns:repeat(2,1fr)}.cat:last-child{grid-column:span 2}.hero{gap:10px}.mode{padding:15px 8px}.mode h2{font-size:1.15rem}.primary{min-width:0;padding:10px 14px}.top{align-items:flex-start}.profile{font-size:.8rem}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">Brain<span>Rush</span></div><div class="profile">👤 Guest Player<br><small>Sign in later</small></div></header>
+<div class="tagline">PLAY • CHALLENGE • HAVE FUN!</div><div class="mascot" aria-label="Brain mascot">🧠🎮</div>
+<section class="hero"><div class="mode"><div class="emoji">🏆</div><h2>Solo Play</h2><p>Play by yourself!</p><button class="primary" onclick="openMode('solo')">Start playing ▶</button></div><div class="mode multi"><div class="emoji">👯</div><h2>Multiplayer</h2><p>Play with friends!</p><button class="primary" onclick="openMode('multi')">Invite friends ▶</button></div></section>
+<h2 class="section-title">⭐ Game Categories ⭐</h2>
+<section class="categories">
+<div class="cat puzzle"><div class="emoji">🧩</div><strong>Puzzles</strong><small>Match • Solve • Win</small><button onclick="openCategory('Puzzles','🧩')">Play</button></div>
+<div class="cat shoot"><div class="emoji">🎯</div><strong>Shooting</strong><small>Aim • Shoot • Score</small><button onclick="openCategory('Shooting','🎯')">Play</button></div>
+<div class="cat board"><div class="emoji">♟️</div><strong>Board Games</strong><small>Chess • Checkers • More</small><button onclick="openCategory('Board Games','♟️')">Play</button></div>
+<div class="cat mini"><div class="emoji">❎</div><strong>Mini Games</strong><small>Quick fun for everyone</small><button onclick="openCategory('Mini Games','❎')">Play</button></div>
+<div class="cat party"><div class="emoji">👑</div><strong>Party Games</strong><small>Trivia • Challenges</small><button onclick="openCategory('Party Games','👑')">Play</button></div>
+</section>
+<div class="extras"><button onclick="showInfo('🏆 Leaderboards','Your scores and rankings will appear here.')">🏆 Leaderboards</button><button onclick="showInfo('⭐ Daily Challenges','A new challenge every day!')">⭐ Daily challenges</button><button onclick="showInfo('🎁 Rewards','Play games to earn rewards.')">🎁 Rewards</button><button onclick="showInfo('⚙️ Settings','Settings will be added as the app grows.')">⚙️ Settings</button></div>
+<section id="panel" class="screen" aria-live="polite"><button class="back" onclick="home()">← Home</button><div id="panelContent"></div></section>
+<div class="note">One app… endless fun! 🎮</div>
+</main>
 <script>
-const questions = [
- {q:"What is 5 + 7?",a:["10","12","14"],c:"12"},
- {q:"Which animal says meow?",a:["Dog","Cat","Cow"],c:"Cat"},
- {q:"What is the opposite of hot?",a:["Cold","Warm","Dry"],c:"Cold"},
- {q:"How many days are in a week?",a:["5","6","7"],c:"7"},
- {q:"Which planet do we live on?",a:["Mars","Earth","Jupiter"],c:"Earth"},
- {q:"What is 9 x 3?",a:["27","21","18"],c:"27"},
- {q:"Which is a fruit?",a:["Carrot","Apple","Potato"],c:"Apple"},
- {q:"How many legs does a spider have?",a:["6","8","10"],c:"8"},
- {q:"What color do red and blue make?",a:["Green","Purple","Orange"],c:"Purple"},
- {q:"What is 20 - 8?",a:["10","12","14"],c:"12"}
-];
-let score=0,index=0,time=30,clock;
-
-function startGame(){
- score=0; index=0; time=30;
- document.getElementById("home").classList.add("hidden");
- document.getElementById("result").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- showQuestion();
- clearInterval(clock);
- clock=setInterval(()=>{
-  time--;
-  document.getElementById("timer").textContent="Time: "+time;
-  if(time<=0) endGame();
- },1000);
-}
-function showQuestion(){
- if(index>=questions.length){endGame();return;}
- let q=questions[index];
- document.getElementById("score").textContent="Score: "+score;
- document.getElementById("question").textContent=q.q;
- let box=document.getElementById("answers");
- box.innerHTML="";
- q.a.forEach(answer=>{
-  let b=document.createElement("button");
-  b.textContent=answer;
-  b.className="answer";
-  b.onclick=()=>checkAnswer(answer);
-  box.appendChild(b);
- });
-}
-function checkAnswer(answer){
- if(answer===questions[index].c) score++;
- index++;
- showQuestion();
-}
-function endGame(){
- clearInterval(clock);
- document.getElementById("game").classList.add("hidden");
- document.getElementById("result").classList.remove("hidden");
- document.getElementById("finalScore").textContent="Your score: "+score+" / 10";
-}
-</script>
-</body>
-</html>
+let playMode='solo', cells=Array(9).fill(''), turn='X', gameOver=false;
+function panel(html){document.getElementById('panelContent').innerHTML=html;document.getElementById('panel').classList.add('active');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function home(){document.getElementById('panel').classList.remove('active');}
+function openMode(mode){playMode=mode;panel(`<h2>${mode==='solo'?'🎮 Solo Play':'👯 Multiplayer'}</h2><p>${mode==='solo'?'Choose a game to play on your own.':'Choose a game to play with friends. Multiplayer invites and online play will be added in a later version.'}</p><div class="choices"><button class="choice" onclick="ticTacToe()"><span>❎⭕</span>Tic-tac-toe</button><button class="choice" onclick="openCategory('Puzzles','🧩')"><span>🧩</span>Puzzles</button><button class="choice" onclick="openCategory('Shooting','🎯')"><span>🎯</span>Shooting</button><button class="choice" onclick="openCategory('Board Games','♟️')"><span>♟️</span>Board games</button></div>`)}
+function openCategory(name,emoji){panel(`<h2>${emoji} ${name}</h2><p>Pick a game to get started. More games will be added to this category.</p><div class="choices">${(name==='Board Games'?['Tic-tac-toe','Checkers','Chess']:name==='Puzzles'?['Word puzzle','Match puzzle','Brain teasers']:name==='Shooting'?['Target practice','Arcade aim']:name==='Mini Games'?['Tic-tac-toe','Quick quiz','Reaction test']:['Trivia','Quick quiz','Friend challenge']).map(g=>`<button class="choice" onclick="${g==='Tic-tac-toe'?'ticTacToe()':`showInfo('${g}','This game is on the Brain Rush game list. We can build it next!')`}"><span>${g==='Tic-tac-toe'?'❎⭕':name==='Shooting'?'🎯':name==='Puzzles'?'🧩':'🎲'}</span>${g}</button>`).join('')}</div>`)}
+function ticTacToe(){cells=Array(9).fill('');turn='X';gameOver=false;renderTic();}
+function renderTic(){panel(`<div class="gamebox"><h2>❎⭕ Tic-tac-toe</h2><p>${playMode==='solo'?'Solo practice — take turns as X and O on this device.':'Two players — take turns on this device.'}</p><div class="status" id="status">Player X's turn</div><div class="boardgrid">${cells.map((v,i)=>`<button class="cell" ${v||gameOver?'disabled':''} onclick="move(${i})">${v}</button>`).join('')}</div><button class="secondary" onclick="ticTacToe()">Play again</button></div>`)}
+function move(i){if(cells[i]||gameOver)return;cells[i]=turn;let win=winner();if(win){gameOver=true;renderTic();document.getElementById('status').textContent=win+' wins! 🎉';return}if(cells.every(Boolean)){gameOver=true;renderTic();document.getElementById('status').textContent="It's a draw!";return}turn=turn==='X'?'O':'X';renderTic();}
+function winner(){for(let [a,b,c] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(cells[a]&&cells[a]===cells[b]&&cells[a]===cells[c])return cells[a];return null}
+function showInfo(title,msg){panel(`<h2>${title}</h2><p>${msg}</p>`)}
+</script></body></html>
